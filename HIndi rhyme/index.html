@@ -1,0 +1,27 @@
+<div class="container text-center">
+    <h1 style="font-family: 'Amita', cursive;">Chhand-Kosh</h1>
+    <p>Protecting the sanctity of Metric Poetry</p>
+    
+    <div class="search-box">
+        <input type="text" id="wordInput" placeholder="Type a word (e.g. पानी)...">
+        <button onclick="searchRhymes()">Find Rhymes</button>
+    </div>
+
+    <div id="results" class="mt-4">
+        </div>
+</div>
+
+<script>
+function searchRhymes() {
+    const word = document.getElementById('wordInput').value;
+    fetch(`/find_rhymes?word=${word}`)
+        .then(response => response.json())
+        .then(data => {
+            let html = `<h3>Rhymes for "${data.original_word}" (${data.matra_count} Matras)</h3>`;
+            data.rhymes.forEach(rhyme => {
+                html += `<span class="badge bg-light text-dark m-1 p-2">${rhyme}</span>`;
+            });
+            document.getElementById('results').innerHTML = html;
+        });
+}
+</script>
